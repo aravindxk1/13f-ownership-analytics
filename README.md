@@ -7,6 +7,35 @@ holdings data. It builds common-stock ownership snapshots (top holders,
 concentration, HHI), quarterly changes, and shares-outstanding ratios, with a
 runtime reconciliation chain that fails the build if its steps do not sum.
 
+## Start here: runnable demo (no private data)
+
+**Reviewers can run the core analytics in a few minutes, without the canonical
+database or any SEC downloads.** The demo builds a tiny synthetic DuckDB
+fixture in a temporary directory, opens it read-only, calls the existing
+snapshot and quarterly comparison functions, checks expected reconciliation
+totals, and exports a standalone HTML report plus CSVs.
+
+From a clone of this repository, using Python 3.10 or later:
+
+```bash
+python -m pip install -e ".[dev]"
+python -m src.demo
+python -m pytest -q
+```
+
+Open `output/demo/report.html`. No environment variables, API keys, or private
+data are needed for this demo. If you only want to read the results, start with
+the [demo walkthrough and filing case study](docs/demo_walkthrough.md).
+
+The illustrative example reconciles **480 raw long-position units to 230
+common shares** after exclusions and amendment selection. It also calculates
+concentration and quarter-over-quarter ownership changes. All demo positions,
+prices, filing dates and manager names are synthetic, not real market data.
+
+Tests requiring the full database are skipped when `HOLDINGS13F_DB` is
+unset; the demo integration test runs without it. This does not reproduce
+the production headline totals or independently rerun SEC verification.
+
 ## Scope
 
 - Tickers: AAPL, MSFT, NVDA only.
@@ -14,7 +43,7 @@ runtime reconciliation chain that fails the build if its steps do not sum.
   provide; the database is opened read-only and never modified).
 - Periods covered in this release: 2024-12-31 through 2025-12-31.
 
-## How to run
+## Full-data pipeline (requires your canonical DuckDB file)
 
 ```bash
 pip install -e .[dev]
