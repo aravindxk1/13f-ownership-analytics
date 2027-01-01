@@ -18,7 +18,7 @@ dev = ["pytest>=7"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
-py-modules = ["aggregate", "changes", "cli", "db", "normalize", "report", "snapshot", "vintages"]
+py-modules = ["aggregate", "changes", "cli", "db", "demo", "normalize", "report", "snapshot", "vintages"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
